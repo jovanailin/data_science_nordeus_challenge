@@ -8,6 +8,8 @@ is off by two places on average.
 The repository started as a single notebook.
 It is now a small, tested Python package, and the cross-validated error dropped from 2.38 to 1.84 places.
 
+For a guided tour with charts, open [notebooks/walkthrough.ipynb](notebooks/walkthrough.ipynb).
+
 ## The idea that made the difference
 
 Every league has exactly 14 clubs and the target is the rank *inside that league*. A squad
@@ -74,4 +76,5 @@ Three things worth noticing:
         predict.py           final model and predictions.csv
     tests/                   checks for leakage and feature correctness
     reports/                 results table
+    notebooks/               walkthrough.ipynb: the package run step by step, with outputs
     predictions.csv          predicted ranks for season 174

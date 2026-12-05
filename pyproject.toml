@@ -11,6 +11,7 @@ dependencies = ["pandas", "numpy", "scikit-learn", "lightgbm"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
+notebook = ["jupyter", "matplotlib"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
