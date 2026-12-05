@@ -1,0 +1,8 @@
+approach,features,mae_score,mae_rounded,mae_league_order
+Always predict the middle (7.5),none,3.5,3.5,
+Sort the league by squad stars,1 column,,,2.3473261742054454
+Ridge regression,raw,2.6099932675266895,2.602722638030155,2.6925190729290955
+Random forest (original notebook's model),raw,2.38472484362006,2.3747875763821096,2.3859420761470878
+Gradient boosting,raw,2.3541904984098965,2.3432584879054126,2.3234262573670317
+Ridge regression,raw + league-relative,1.9478846276669466,1.9360378927577104,2.0055320533680443
+Gradient boosting,raw + league-relative,1.852345918679099,1.838558050403153,1.9062805076472502

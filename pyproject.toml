@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "league-rank"
+version = "1.0.0"
+description = "Predicting league rank in Top Eleven (Nordeus data science challenge)"
+requires-python = ">=3.10"
+dependencies = ["pandas", "numpy", "scikit-learn", "lightgbm"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+notebook = ["jupyter", "matplotlib", "seaborn", "scipy", "xgboost"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
