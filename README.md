@@ -5,7 +5,7 @@ club before the season starts, predict where it finishes in its league (1 = cham
 14 = last). The metric is mean absolute error (MAE), so an MAE of 2 means the prediction
 is off by two places on average.
 
-The repository started as a single notebook (kept in `notebooks/original_submission.ipynb`).
+The repository started as a single notebook.
 It is now a small, tested Python package, and the cross-validated error dropped from 2.38 to 1.84 places.
 
 ## The idea that made the difference
@@ -27,7 +27,7 @@ Same model, same data, over 20% lower error.
 | Always predict the middle (7.5) | none | 3.500 | 3.500 | n/a |
 | Sort the league by squad stars | 1 column | n/a | n/a | 2.347 |
 | Ridge regression | raw | 2.610 | 2.603 | 2.693 |
-| Random forest (original notebook's model) | raw | 2.385 | 2.375 | 2.386 |
+| Random forest (first version's model) | raw | 2.385 | 2.375 | 2.386 |
 | Gradient boosting | raw | 2.354 | 2.343 | 2.323 |
 | Ridge regression | raw + league-relative | 1.948 | 1.936 | 2.006 |
 | **Gradient boosting** | **raw + league-relative** | 1.852 | **1.839** | 1.906 |
@@ -42,9 +42,9 @@ Three things worth noticing:
   it matches how a real league table looks. A model that is unsure says "about 6th", and
   under MAE that cautious answer costs less than committing to a full ordering.
 
-## What changed from the original notebook
+## What changed from the first version
 
-| Original notebook | Now |
+| First version | Now |
 |---|---|
 | `club_id` and `league_id` used as model inputs | Identifiers are never features |
 | Random train/validation split: clubs of one league on both sides | Whole leagues held out (`GroupKFold`) |
@@ -74,5 +74,4 @@ Three things worth noticing:
         predict.py           final model and predictions.csv
     tests/                   checks for leakage and feature correctness
     reports/                 results table
-    notebooks/               the original submission, unchanged
     predictions.csv          predicted ranks for season 174

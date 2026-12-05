@@ -59,7 +59,7 @@ def run() -> pd.DataFrame:
     ]
     experiments = [
         ("Ridge regression", "raw", models.ridge, X_raw),
-        ("Random forest (original notebook's model)", "raw", models.random_forest, X_raw),
+        ("Random forest (first version's model)", "raw", models.random_forest, X_raw),
         ("Gradient boosting", "raw", models.gradient_boosting, X_raw),
         ("Ridge regression", "raw + league-relative", models.ridge, X_rel),
         ("Gradient boosting", "raw + league-relative", models.gradient_boosting, X_rel),
