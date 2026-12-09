@@ -2,11 +2,7 @@
 
 My solution to the Nordeus data science challenge: given what is known about a football
 club before the season starts, predict where it finishes in its league (1 = champion,
-14 = last). The metric is mean absolute error (MAE), so an MAE of 2 means the prediction
-is off by two places on average.
-
-The repository started as a single notebook.
-It is now a small, tested Python package, and the cross-validated error dropped from 2.38 to 1.84 places.
+14 = last). The metric is mean absolute error (MAE).
 
 For a guided tour with charts, open [notebooks/walkthrough.ipynb](notebooks/walkthrough.ipynb).
 
@@ -36,25 +32,13 @@ Same model, same data, over 20% lower error.
 
 Three things worth noticing:
 
-- **A one-line baseline matches the original model.** Sorting each league by squad stars
-  gives 2.35. A random forest on all raw columns gives 2.38.
+- **A complex model matches the baseline model.** Sorting each league by squad stars
+  gives 2.35. A random forest on all raw columns gives 2.34.
 - **Features beat models.** A plain linear model with league-relative features (1.94) beats
   gradient boosting on raw features (2.34).
 - **Forcing each rank to appear once per league makes MAE worse** (1.91 vs 1.84), although
   it matches how a real league table looks. A model that is unsure says "about 6th", and
   under MAE that cautious answer costs less than committing to a full ordering.
-
-## What changed from the first version
-
-| First version | Now |
-|---|---|
-| `club_id` and `league_id` used as model inputs | Identifiers are never features |
-| Random train/validation split: clubs of one league on both sides | Whole leagues held out (`GroupKFold`) |
-| Scaler fitted on all data before the split | Scaler inside the pipeline, fitted on training folds only |
-| Missing `global_competition_level` filled with the median, computed separately for train and test | A "missing" flag plus a sentinel; no statistic is learned from the test set |
-| Preprocessing copy-pasted for the test set | One feature function used for both |
-| No baseline | Two baselines, so every model has something to beat |
-| Did not run top to bottom (`np` was never imported) | `pytest` and two commands reproduce everything |
 
 ## Run it
 
